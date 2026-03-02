@@ -1,0 +1,35 @@
+# Ajouter un Panier et un Formulaire au Projet
+
+L'objectif est d'ajouter un système de panier d'achat et un formulaire de commande à l'application React existante (`c:\Users\pc\routes`).
+
+## Proposed Changes
+
+### Composants React (dans `src/App.js` et `src/App.css`)
+
+Je propose de modifier `src/App.js` pour inclure l'état du panier et les nouveaux composants.
+
+#### [MODIFY] src/App.js
+- Ajouter l'état `cart` dans le composant `App` en utilisant `useState([])`.
+- Mettre à jour `Navbar` pour afficher un lien vers le panier avec le nombre d'articles (`🛒 Panier ({cart.length})`).
+- Mettre à jour `Home` et `ProductDetails` pour inclure un bouton "Ajouter au panier".
+- Ajouter un nouveau composant `Cart` qui affiche les articles ajoutés, le total, et permet de supprimer des articles.
+- Ajouter un nouveau composant `Checkout` contenant un formulaire simple (Nom, Prénom, Email, Adresse) pour passer la commande.
+- Ajouter les routes `/cart` et `/checkout` dans `BrowserRouter`.
+
+#### [MODIFY] src/App.css
+- Ajouter des styles pour le panier (tableau ou liste d'articles, boutons de suppression).
+- Ajouter des styles pour le formulaire de commande (champs de saisie, bouton de soumission).
+- Améliorer l'esthétique générale pour que les nouveaux éléments s'intègrent bien avec le design existant.
+
+## Verification Plan
+
+### Manual Verification
+1. Lancer l'application avec `npm start`.
+2. Naviguer sur la page d'accueil (`/`) et vérifier la présence des boutons "Ajouter au panier" sur chaque produit.
+3. Cliquer sur "Ajouter au panier" et vérifier que le compteur dans la barre de navigation se met à jour.
+4. Aller sur la page de détails d'un produit (`/product/:id`) et ajouter le produit au panier depuis cette page.
+5. Cliquer sur le lien "Panier" dans la barre de navigation pour accéder à `/cart`.
+6. Vérifier que les articles ajoutés sont présents avec leurs prix, et que le total est correct.
+7. Tester la suppression d'un article du panier.
+8. Depuis le panier, cliquer sur un bouton "Passer la commande" pour aller à `/checkout`.
+9. Remplir le formulaire de commande et le soumettre. Vérifier qu'un message de confirmation apparaît et que le panier est vidé (ou simplement afficher une alerte).
